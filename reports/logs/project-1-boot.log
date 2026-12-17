@@ -1,0 +1,42 @@
+2026-12-16 22:10:53,927 WARNING config.settings: SECRET_KEY não definida; usando chave aleatória só para esta execução
+2026-12-16 22:10:54,228 INFO app: Servidor iniciado em http://127.0.0.1:5000
+ * Serving Flask app 'app'
+ * Debug mode: off
+2026-12-16 22:10:54,234 INFO werkzeug: WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+2026-12-16 22:10:54,234 INFO werkzeug: Press CTRL+C to quit
+2026-12-16 22:10:56,797 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:56] "GET / HTTP/1.1" 200 -
+2026-12-16 22:10:56,807 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:56] "GET /health HTTP/1.1" 200 -
+2026-12-16 22:10:56,819 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:56] "GET /produtos HTTP/1.1" 200 -
+2026-12-16 22:10:56,832 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:56] "GET /produtos/busca?q=Mouse&preco_max=100 HTTP/1.1" 200 -
+2026-12-16 22:10:56,842 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:56] "GET /produtos/1 HTTP/1.1" 200 -
+2026-12-16 22:10:56,852 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:56] "GET /produtos/9999 HTTP/1.1" 404 -
+2026-12-16 22:10:56,861 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:56] "POST /produtos HTTP/1.1" 201 -
+2026-12-16 22:10:56,871 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:56] "POST /produtos HTTP/1.1" 400 -
+2026-12-16 22:10:56,882 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:56] "PUT /produtos/11 HTTP/1.1" 200 -
+2026-12-16 22:10:56,892 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:56] "DELETE /produtos/11 HTTP/1.1" 200 -
+2026-12-16 22:10:56,901 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:56] "DELETE /produtos/11 HTTP/1.1" 404 -
+2026-12-16 22:10:56,910 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:56] "GET /usuarios HTTP/1.1" 200 -
+2026-12-16 22:10:56,920 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:56] "GET /usuarios/1 HTTP/1.1" 200 -
+2026-12-16 22:10:56,930 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:56] "GET /usuarios/9999 HTTP/1.1" 404 -
+2026-12-16 22:10:57,044 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:57] "POST /usuarios HTTP/1.1" 201 -
+2026-12-16 22:10:57,054 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:57] "POST /usuarios HTTP/1.1" 400 -
+2026-12-16 22:10:57,165 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:57] "POST /login HTTP/1.1" 200 -
+2026-12-16 22:10:57,282 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:57] "POST /login HTTP/1.1" 401 -
+2026-12-16 22:10:57,293 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:57] "POST /login HTTP/1.1" 401 -
+2026-12-16 22:10:57,302 INFO notificacoes: Notificação (email/sms/push): pedido 1 criado para usuário 2
+2026-12-16 22:10:57,302 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:57] "POST /pedidos HTTP/1.1" 201 -
+2026-12-16 22:10:57,311 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:57] "POST /pedidos HTTP/1.1" 400 -
+2026-12-16 22:10:57,320 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:57] "POST /pedidos HTTP/1.1" 400 -
+2026-12-16 22:10:57,331 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:57] "GET /pedidos HTTP/1.1" 200 -
+2026-12-16 22:10:57,340 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:57] "GET /pedidos/usuario/2 HTTP/1.1" 200 -
+2026-12-16 22:10:57,349 INFO notificacoes: Notificação: pedido 1 aprovado, preparar envio
+2026-12-16 22:10:57,350 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:57] "PUT /pedidos/1/status HTTP/1.1" 200 -
+2026-12-16 22:10:57,358 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:57] "PUT /pedidos/1/status HTTP/1.1" 400 -
+2026-12-16 22:10:57,367 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:57] "GET /relatorios/vendas HTTP/1.1" 200 -
+2026-12-16 22:10:57,377 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:57] "POST /admin/query HTTP/1.1" 403 -
+2026-12-16 22:10:57,387 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:57] "POST /admin/query HTTP/1.1" 200 -
+2026-12-16 22:10:57,396 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:57] "POST /admin/query HTTP/1.1" 400 -
+2026-12-16 22:10:57,404 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:57] "POST /admin/reset-db HTTP/1.1" 403 -
+2026-12-16 22:10:57,413 WARNING controllers.sistema_controller: Banco de dados resetado via /admin/reset-db
+2026-12-16 22:10:57,413 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:10:57] "POST /admin/reset-db HTTP/1.1" 200 -

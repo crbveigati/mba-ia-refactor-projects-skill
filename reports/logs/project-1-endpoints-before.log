@@ -1,0 +1,31 @@
+PASS  GET / -> 200 | {  "endpoints": {    "health": "/health",    "login": "/login",    "pedidos": "/pedidos",    "produtos": "/pro
+PASS  GET /health -> 200 | {  "ambiente": "producao",  "counts": {    "pedidos": 0,    "produtos": 10,    "usuarios": 3  },  "database": 
+PASS  GET /produtos -> 200 | {  "dados": [    {      "ativo": 1,      "categoria": "informatica",      "criado_em": "2026-12-17 01:03:30", 
+PASS  GET /produtos/busca?q=Mouse&preco_max=100 -> 200 | {  "dados": [    {      "ativo": 1,      "categoria": "informatica",      "criado_em": "2026-12-17 01:03:30", 
+PASS  GET /produtos/1 -> 200 | {  "dados": {    "ativo": 1,    "categoria": "informatica",    "criado_em": "2026-12-17 01:03:30",    "descric
+PASS  GET /produtos/9999 -> 404 | {  "erro": "Produto n\u00e3o encontrado",  "sucesso": false}
+PASS  POST /produtos -> 201 | {  "dados": {    "id": 11  },  "mensagem": "Produto criado",  "sucesso": true}
+PASS  POST /produtos -> 400 | {  "erro": "Pre\u00e7o \u00e9 obrigat\u00f3rio"}
+PASS  PUT /produtos/11 -> 200 | {  "mensagem": "Produto atualizado",  "sucesso": true}
+PASS  DELETE /produtos/11 -> 200 | {  "mensagem": "Produto deletado",  "sucesso": true}
+PASS  DELETE /produtos/11 -> 404 | {  "erro": "Produto n\u00e3o encontrado"}
+PASS  GET /usuarios -> 200 | {  "dados": [    {      "criado_em": "2026-12-17 01:03:30",      "email": "admin@loja.com",      "id": 1,     
+PASS  GET /usuarios/1 -> 200 | {  "dados": {    "criado_em": "2026-12-17 01:03:30",    "email": "admin@loja.com",    "id": 1,    "nome": "Adm
+PASS  GET /usuarios/9999 -> 404 | {  "erro": "Usu\u00e1rio n\u00e3o encontrado"}
+PASS  POST /usuarios -> 201 | {  "dados": {    "id": 4  },  "sucesso": true}
+PASS  POST /usuarios -> 400 | {  "erro": "Nome, email e senha s\u00e3o obrigat\u00f3rios"}
+PASS  POST /login -> 200 | {  "dados": {    "email": "joao@email.com",    "id": 2,    "nome": "Jo\u00e3o Silva",    "tipo": "cliente"  },
+PASS  POST /login -> 401 | {  "erro": "Email ou senha inv\u00e1lidos",  "sucesso": false}
+FAIL  POST /login -> 200 (esperado 401) | {  "dados": {    "email": "admin@loja.com",    "id": 1,    "nome": "Admin",    "tipo": "admin"  },  "mensagem"
+PASS  POST /pedidos -> 201 | {  "dados": {    "pedido_id": 1,    "total": 479.7  },  "mensagem": "Pedido criado com sucesso",  "sucesso": t
+PASS  POST /pedidos -> 400 | {  "erro": "Produto 9999 n\u00e3o encontrado",  "sucesso": false}
+PASS  POST /pedidos -> 400 | {  "erro": "Pedido deve ter pelo menos 1 item"}
+PASS  GET /pedidos -> 200 | {  "dados": [    {      "criado_em": "2026-12-17 01:03:33",      "id": 1,      "itens": [        {          "p
+PASS  GET /pedidos/usuario/2 -> 200 | {  "dados": [    {      "criado_em": "2026-12-17 01:03:33",      "id": 1,      "itens": [        {          "p
+PASS  PUT /pedidos/1/status -> 200 | {  "mensagem": "Status atualizado",  "sucesso": true}
+PASS  PUT /pedidos/1/status -> 400 | {  "erro": "Status inv\u00e1lido"}
+PASS  GET /relatorios/vendas -> 200 | {  "dados": {    "desconto_aplicavel": 0,    "faturamento_bruto": 479.7,    "faturamento_liquido": 479.7,    "
+PASS  POST /admin/query -> 200 | {  "dados": [    {      "n": 10    }  ],  "sucesso": true}
+PASS  POST /admin/reset-db -> 200 | {  "mensagem": "Banco de dados resetado",  "sucesso": true}
+----
+Resultado: 28 passaram, 1 falharam
