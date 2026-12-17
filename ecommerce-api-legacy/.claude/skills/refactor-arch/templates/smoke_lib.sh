@@ -7,7 +7,7 @@ call() { # call METHOD PATH EXPECTED_STATUS [JSON_BODY] [EXTRA_HEADER]
   local args=(-s -o /tmp/smoke_body -w "%{http_code}" -X "$method" "$BASE_URL$path")
   [ -n "$body" ] && args+=(-H "Content-Type: application/json" -d "$body")
   [ -n "$header" ] && args+=(-H "$header")
-  local status; status=$(curl "${args[@]}")
+  rm -f /tmp/smoke_body; local status; status=$(curl "${args[@]}")
   local excerpt; excerpt=$(tr -d '\n' < /tmp/smoke_body | cut -c1-110)
   if [ "$status" = "$expected" ]; then PASS=$((PASS+1)); echo "PASS  $method $path -> $status | $excerpt";
   else FAIL=$((FAIL+1)); echo "FAIL  $method $path -> $status (esperado $expected) | $excerpt"; fi

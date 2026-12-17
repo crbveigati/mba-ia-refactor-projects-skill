@@ -1,0 +1,11 @@
+PASS  POST /api/checkout -> 200 | {"msg":"Sucesso","enrollment_id":2}
+PASS  POST /api/checkout -> 400 | Pagamento recusado
+PASS  POST /api/checkout -> 400 | Bad Request
+PASS  POST /api/checkout -> 404 | Curso não encontrado
+PASS  POST /api/checkout -> 200 | {"msg":"Sucesso","enrollment_id":3}
+PASS  GET /api/admin/financial-report -> 200 | [{"course":"Clean Architecture","revenue":997,"students":[{"student":"Leonan","paid":997}]},{"course":"Docker"
+PASS  DELETE /api/users/1 -> 200 | Usuário deletado, mas as matrículas e pagamentos ficaram sujos no banco.
+FAIL  DELETE /api/users/9999 -> 200 (esperado 404) | Usuário deletado, mas as matrículas e pagamentos ficaram sujos no banco.
+PASS  GET /api/admin/financial-report -> 200 | [{"course":"Clean Architecture","revenue":997,"students":[{"student":"Unknown","paid":997}]},{"course":"Docker
+----
+Resultado: 8 passaram, 1 falharam

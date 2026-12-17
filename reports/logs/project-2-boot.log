@@ -1,0 +1,8 @@
+
+> desafio-arquitetura-ia-boilerplate@1.0.0 start
+> node src/app.js
+
+LMS API rodando na porta 3100...
+[payment] cartão final 4444 valor 497 -> PAID (gateway simulado)
+[payment] cartão final 4444 valor 997 -> DENIED (gateway simulado)
+[payment] cartão final 2222 valor 497 -> PAID (gateway simulado)
