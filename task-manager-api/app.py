@@ -1,34 +1,52 @@
+"""Entry point / composition root da Task Manager API."""
+import logging
+
 from flask import Flask
 from flask_cors import CORS
+
+from config.settings import Settings
 from database import db
-from routes.task_routes import task_bp
-from routes.user_routes import user_bp
-from routes.report_routes import report_bp
-import os, sys, json, datetime
+from middlewares.error_handler import register_error_handlers
+from routes import BLUEPRINTS
+from services.auth_service import AuthService
+from services.notification_service import NotificationService
+from utils.helpers import utcnow
 
-app = Flask(__name__)
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+logger = logging.getLogger("app")
 
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///tasks.db'
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-app.config['SECRET_KEY'] = 'super-secret-key-123'
 
-CORS(app)
-db.init_app(app)
+def create_app(config=None):
+    app = Flask(__name__)
+    app.config.update(Settings.as_dict())
+    if config:
+        app.config.update(config)
 
-app.register_blueprint(task_bp)
-app.register_blueprint(user_bp)
-app.register_blueprint(report_bp)
+    CORS(app, origins=app.config["CORS_ORIGINS"])
+    db.init_app(app)
+    app.extensions["auth"] = AuthService(app.config["SECRET_KEY"], app.config["TOKEN_MAX_AGE_SECONDS"])
+    app.extensions["notifications"] = NotificationService(
+        host=app.config["SMTP_HOST"], port=app.config["SMTP_PORT"],
+        user=app.config["SMTP_USER"], password=app.config["SMTP_PASSWORD"],
+    )
+    register_error_handlers(app)
+    for bp in BLUEPRINTS:
+        app.register_blueprint(bp)
 
-@app.route('/health')
-def health():
-    return {'status': 'ok', 'timestamp': str(datetime.datetime.now())}
+    @app.get('/health')
+    def health():
+        return {'status': 'ok', 'timestamp': str(utcnow())}
 
-@app.route('/')
-def index():
-    return {'message': 'Task Manager API', 'version': '1.0'}
+    @app.get('/')
+    def index():
+        return {'message': 'Task Manager API', 'version': '1.0'}
 
-with app.app_context():
-    db.create_all()
+    with app.app_context():
+        db.create_all()
+    return app
+
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    app = create_app()
+    logger.info("Task Manager API em http://%s:%s", Settings.HOST, Settings.PORT)
+    app.run(host=Settings.HOST, port=Settings.PORT, debug=Settings.DEBUG)

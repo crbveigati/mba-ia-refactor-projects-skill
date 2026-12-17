@@ -1,6 +1,11 @@
-from database import db
-from datetime import datetime
 import hashlib
+import hmac
+
+from werkzeug.security import check_password_hash, generate_password_hash
+
+from database import db
+from utils.helpers import utcnow
+
 
 class User(db.Model):
     __tablename__ = 'users'
@@ -11,28 +16,32 @@ class User(db.Model):
     password = db.Column(db.String(255), nullable=False)
     role = db.Column(db.String(50), default='user')
     active = db.Column(db.Boolean, default=True)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    created_at = db.Column(db.DateTime, default=utcnow)
 
     def to_dict(self):
+        # O hash da senha nunca sai da API.
         return {
             'id': self.id,
             'name': self.name,
             'email': self.email,
-            'password': self.password,
             'role': self.role,
             'active': self.active,
-            'created_at': str(self.created_at)
+            'created_at': str(self.created_at),
         }
 
     def set_password(self, pwd):
+        self.password = generate_password_hash(pwd)
 
-        self.password = hashlib.md5(pwd.encode()).hexdigest()
+    def _is_legacy_md5(self):
+        return len(self.password or '') == 32 and '$' not in self.password
 
     def check_password(self, pwd):
-        return self.password == hashlib.md5(pwd.encode()).hexdigest()
+        if self._is_legacy_md5():
+            ok = hmac.compare_digest(self.password, hashlib.md5(pwd.encode()).hexdigest())
+            if ok:
+                self.set_password(pwd)  # migra o hash legado no primeiro login válido
+            return ok
+        return check_password_hash(self.password, pwd)
 
     def is_admin(self):
-        if self.role == 'admin':
-            return True
-        else:
-            return False
+        return self.role == 'admin'

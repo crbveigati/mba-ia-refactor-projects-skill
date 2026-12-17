@@ -1,0 +1,37 @@
+PASS  GET / -> 200 | {  "message": "Task Manager API",  "version": "1.0"}
+PASS  GET /health -> 200 | {  "status": "ok",  "timestamp": "2026-12-16 22:03:39.890386"}
+PASS  GET /tasks -> 200 | [  {    "category_id": 1,    "category_name": "Backend",    "created_at": "2026-12-17 01:03:36.771323",    "de
+PASS  GET /tasks/1 -> 200 | {  "category_id": 1,  "created_at": "2026-12-17 01:03:36.771323",  "description": "Adicionar autentica\u00e7\u
+PASS  GET /tasks/9999 -> 404 | {  "error": "Task n\u00e3o encontrada"}
+PASS  POST /tasks -> 201 | {  "category_id": 1,  "created_at": "2026-12-17 01:03:39.963165",  "description": "teste",  "due_date": "2030-
+PASS  POST /tasks -> 400 | {  "error": "T\u00edtulo muito curto"}
+PASS  POST /tasks -> 400 | {  "error": "Prioridade deve ser entre 1 e 5"}
+PASS  POST /tasks -> 404 | {  "error": "Usu\u00e1rio n\u00e3o encontrado"}
+PASS  PUT /tasks/11 -> 200 | {  "category_id": 1,  "created_at": "2026-12-17 01:03:39.963165",  "description": "teste",  "due_date": "2030-
+PASS  PUT /tasks/11 -> 400 | {  "error": "Status inv\u00e1lido"}
+PASS  GET /tasks/search?q=login -> 200 | [  {    "category_id": 2,    "created_at": "2026-12-17 01:03:36.771327",    "description": "Tela de login resp
+PASS  GET /tasks/search?status=pending&priority=1 -> 200 | [  {    "category_id": 1,    "created_at": "2026-12-17 01:03:36.771323",    "description": "Adicionar autentic
+PASS  GET /tasks/stats -> 200 | {  "cancelled": 1,  "completion_rate": 9.09,  "done": 1,  "in_progress": 3,  "overdue": 2,  "pending": 6,  "to
+PASS  DELETE /tasks/11 -> 200 | {  "message": "Task deletada com sucesso"}
+PASS  DELETE /tasks/11 -> 404 | {  "error": "Task n\u00e3o encontrada"}
+PASS  GET /users -> 200 | [  {    "active": true,    "created_at": "2026-12-17 01:03:36.763603",    "email": "joao@email.com",    "id": 
+PASS  GET /users/1 -> 200 | {  "active": true,  "created_at": "2026-12-17 01:03:36.763603",  "email": "joao@email.com",  "id": 1,  "name":
+PASS  GET /users/9999 -> 404 | {  "error": "Usu\u00e1rio n\u00e3o encontrado"}
+PASS  POST /users -> 201 | {  "active": true,  "created_at": "2026-12-17 01:03:40.120956",  "email": "ana@teste.com",  "id": 4,  "name": 
+PASS  POST /users -> 409 | {  "error": "Email j\u00e1 cadastrado"}
+PASS  POST /users -> 400 | {  "error": "Email inv\u00e1lido"}
+PASS  PUT /users/4 -> 200 | {  "active": true,  "created_at": "2026-12-17 01:03:40.120956",  "email": "ana@teste.com",  "id": 4,  "name": 
+PASS  GET /users/1/tasks -> 200 | [  {    "created_at": "2026-12-17 01:03:36.771323",    "description": "Adicionar autentica\u00e7\u00e3o real c
+PASS  POST /login -> 200 | {  "message": "Login realizado com sucesso",  "token": "fake-jwt-token-1",  "user": {    "active": true,    "c
+PASS  POST /login -> 401 | {  "error": "Credenciais inv\u00e1lidas"}
+PASS  DELETE /users/4 -> 200 | {  "message": "Usu\u00e1rio deletado com sucesso"}
+PASS  GET /reports/summary -> 200 | {  "generated_at": "2026-12-17 01:03:40.215969",  "overdue": {    "count": 2,    "tasks": [      {        "day
+PASS  GET /reports/user/1 -> 200 | {  "statistics": {    "cancelled": 0,    "completion_rate": 0.0,    "done": 0,    "high_priority": 2,    "in_p
+PASS  GET /reports/user/9999 -> 404 | {  "error": "Usu\u00e1rio n\u00e3o encontrado"}
+PASS  GET /categories -> 200 | [  {    "color": "#3498db",    "created_at": "2026-12-17 01:03:36.765707",    "description": "Tarefas de backe
+PASS  POST /categories -> 201 | {  "color": "#123456",  "created_at": "2026-12-17 01:03:40.258863",  "description": "Qualidade",  "id": 5,  "n
+PASS  PUT /categories/5 -> 200 | {  "color": "#123456",  "created_at": "2026-12-17 01:03:40.258863",  "description": "Qualidade",  "id": 5,  "n
+PASS  DELETE /categories/5 -> 200 | {  "message": "Categoria deletada"}
+PASS  DELETE /categories/5 -> 404 | {  "error": "Categoria n\u00e3o encontrada"}
+----
+Resultado: 35 passaram, 0 falharam

@@ -1,0 +1,48 @@
+2026-12-16 22:17:36,306 WARNING config.settings: SECRET_KEY não definida; usando chave aleatória só para esta execução
+2026-12-16 22:17:36,322 INFO app: Task Manager API em http://127.0.0.1:5000
+ * Serving Flask app 'app'
+ * Debug mode: off
+2026-12-16 22:17:36,324 INFO werkzeug: WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+2026-12-16 22:17:36,325 INFO werkzeug: Press CTRL+C to quit
+2026-12-16 22:17:39,020 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "GET / HTTP/1.1" 200 -
+2026-12-16 22:17:39,031 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "GET /health HTTP/1.1" 200 -
+2026-12-16 22:17:39,052 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "GET /tasks HTTP/1.1" 200 -
+2026-12-16 22:17:39,065 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "GET /tasks/1 HTTP/1.1" 200 -
+2026-12-16 22:17:39,076 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "GET /tasks/9999 HTTP/1.1" 404 -
+2026-12-16 22:17:39,097 INFO controllers.task_controller: Task criada: 11 - Nova task smoke
+2026-12-16 22:17:39,098 INFO services.notification_service: SMTP não configurado; e-mail para joao@email.com registrado só em log: Nova task atribuída: Nova task smoke
+2026-12-16 22:17:39,099 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "POST /tasks HTTP/1.1" 201 -
+2026-12-16 22:17:39,111 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "POST /tasks HTTP/1.1" 400 -
+2026-12-16 22:17:39,121 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "POST /tasks HTTP/1.1" 400 -
+2026-12-16 22:17:39,132 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "POST /tasks HTTP/1.1" 404 -
+2026-12-16 22:17:39,145 INFO controllers.task_controller: Task atualizada: 11
+2026-12-16 22:17:39,145 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "PUT /tasks/11 HTTP/1.1" 200 -
+2026-12-16 22:17:39,155 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "PUT /tasks/11 HTTP/1.1" 400 -
+2026-12-16 22:17:39,171 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "GET /tasks/search?q=login HTTP/1.1" 200 -
+2026-12-16 22:17:39,182 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "GET /tasks/search?status=pending&priority=1 HTTP/1.1" 200 -
+2026-12-16 22:17:39,196 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "GET /tasks/stats HTTP/1.1" 200 -
+2026-12-16 22:17:39,212 INFO controllers.task_controller: Task deletada: 11
+2026-12-16 22:17:39,213 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "DELETE /tasks/11 HTTP/1.1" 200 -
+2026-12-16 22:17:39,225 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "DELETE /tasks/11 HTTP/1.1" 404 -
+2026-12-16 22:17:39,237 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "GET /users HTTP/1.1" 200 -
+2026-12-16 22:17:39,251 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "GET /users/1 HTTP/1.1" 200 -
+2026-12-16 22:17:39,261 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "GET /users/9999 HTTP/1.1" 404 -
+2026-12-16 22:17:39,381 INFO controllers.user_controller: Usuário criado: 4 - Ana Teste
+2026-12-16 22:17:39,382 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "POST /users HTTP/1.1" 201 -
+2026-12-16 22:17:39,394 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "POST /users HTTP/1.1" 409 -
+2026-12-16 22:17:39,405 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "POST /users HTTP/1.1" 400 -
+2026-12-16 22:17:39,420 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "PUT /users/4 HTTP/1.1" 200 -
+2026-12-16 22:17:39,431 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "GET /users/1/tasks HTTP/1.1" 200 -
+2026-12-16 22:17:39,544 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "POST /login HTTP/1.1" 200 -
+2026-12-16 22:17:39,657 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "POST /login HTTP/1.1" 401 -
+2026-12-16 22:17:39,674 INFO controllers.user_controller: Usuário deletado: 4
+2026-12-16 22:17:39,674 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "DELETE /users/4 HTTP/1.1" 200 -
+2026-12-16 22:17:39,696 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "GET /reports/summary HTTP/1.1" 200 -
+2026-12-16 22:17:39,708 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "GET /reports/user/1 HTTP/1.1" 200 -
+2026-12-16 22:17:39,719 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "GET /reports/user/9999 HTTP/1.1" 404 -
+2026-12-16 22:17:39,730 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "GET /categories HTTP/1.1" 200 -
+2026-12-16 22:17:39,743 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "POST /categories HTTP/1.1" 201 -
+2026-12-16 22:17:39,755 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "PUT /categories/5 HTTP/1.1" 200 -
+2026-12-16 22:17:39,770 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "DELETE /categories/5 HTTP/1.1" 200 -
+2026-12-16 22:17:39,780 INFO werkzeug: 127.0.0.1 - - [16/Dec/2026 22:17:39] "DELETE /categories/5 HTTP/1.1" 404 -
